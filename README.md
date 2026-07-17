@@ -2,9 +2,30 @@
 
 A Nuxt 4 boilerplate with authentication ready to go — **Prisma 7 (PostgreSQL)** + **Better Auth** (email & password). Leans on Nuxt/Nitro auto-imports to keep boilerplate minimal.
 
+<p>
+  <img alt="Nuxt 4" src="https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white">
+  <img alt="Prisma 7" src="https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma&logoColor=white">
+  <img alt="Better Auth" src="https://img.shields.io/badge/Better_Auth-1.x-000000">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white">
+  <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white">
+  <img alt="Bun" src="https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white">
+</p>
+
+[![CI](https://github.com/alifnrhman/nuxt-prisma-better-auth-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/alifnrhman/nuxt-prisma-better-auth-starter/actions/workflows/ci.yml)
+
+## Features
+
+- **Email & password auth** wired end-to-end with Better Auth
+- **Prisma 7** with the Rust-free client + PostgreSQL driver adapter
+- **Auto-imports** — `prisma`, `auth`, and the auth client, no boilerplate imports
+- **@nuxt/ui v4** + Tailwind CSS v4, toasts ready, light color mode by default
+- **Pages & layouts** scaffolded and ready to extend
+- **CI** on every push and PR (install + build)
+
 ## Stack
 
-| | |
+| Layer | Technology |
 |---|---|
 | Framework | [Nuxt 4](https://nuxt.com) |
 | ORM | [Prisma 7](https://www.prisma.io) (Rust-free client + `@prisma/adapter-pg` driver adapter) |
@@ -131,6 +152,12 @@ Built on [@nuxt/ui](https://ui.nuxt.com) v4 with Tailwind CSS v4.
   const toast = useToast()
   toast.add({ title: "Saved", description: "Your changes are saved", color: "success" })
   ```
+
+## CI
+
+A GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push to
+`main`/`master` and on pull requests: it installs dependencies with Bun (which
+generates the Prisma client via `postinstall`) and runs `bun run build`.
 
 ## Notes
 
